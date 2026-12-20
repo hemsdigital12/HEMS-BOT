@@ -1,10 +1,10 @@
 export default {
   name: "privacy",
   category: "Chat & Privacy",
-  description: "Explain the privacy safeguards in this public FEI XMD build.",
+  description: "Explain the privacy safeguards in HEMS-BOT.",
   run: async ctx => {
     await ctx.reply([
-      "🔒 *FEI XMD PRIVACY*",
+      "🔒 *HEMS-BOT PRIVACY*",
       "",
       "• This public build does not collect group-chat history or produce member activity rankings.",
       "• Message-specific commands run only when someone invokes them on a message.",
@@ -12,7 +12,9 @@ export default {
       "• Anti-delete never caches view-once messages.",
       "• Welcome and goodbye greetings are OFF by default.",
       "• Automatic status viewing and reactions are owner-controlled; read-receipt controls are not included.",
-      "• The .vv and .vv2 commands run only when explicitly invoked as a reply to view-once media."
+      "• The .vv and .vv2 commands run only when explicitly invoked as a reply to view-once media.",
+      "",
+      "⚡ Powered by Hems Digital"
     ].join("\n"));
   }
 };

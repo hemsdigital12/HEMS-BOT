@@ -1,10 +1,10 @@
 export default Object.freeze({
-  botTitle: "🤖 ꜰᴇɪ xᴍᴅ ʙᴏᴛ",
+  botTitle: "💙 ʜᴇᴍs-ʙᴏᴛ",
   menu: {
     top: "╭━━〔 ",
     titleEnd: " 〕━━┈⊷",
-    infoLine: "┃ ✫ ",
-    itemLine: "┃ ✫✧│ ",
+    infoLine: "┃ 🔹 ",
+    itemLine: "┃ 🔹│ ",
     blankLine: "┃",
     bottom: "╰━━━━━━━━━━━━┈⊷"
   },
