@@ -102,24 +102,24 @@ test("all 18 section titles appear in the reference order with no Channel sectio
   }
 });
 
-test("uses the official FEI XMD artwork, pairing portal, newsletter identity and single owner", () => {
-  assert.equal(config.name, "FEI XMD");
-  assert.equal(config.ownerName, "Benfei Tech");
-  assert.equal(config.ownerNumber, "2349060715145");
-  assert.deepEqual(Array.from(config.ownerNumbers), ["2349060715145"]);
+test("uses the HEMS-BOT identity, website and single owner", () => {
+  assert.equal(config.name, "HEMS-BOT");
+  assert.equal(config.ownerName, "Hems Digital");
+  assert.equal(config.ownerNumber, "2348060663128");
+  assert.deepEqual(Array.from(config.ownerNumbers), ["2348060663128"]);
   assert.equal(config.ownerNumbers.length, 1);
-  assert.equal(config.channel.name, "𝐁𝐄𝐍𝐅𝐄𝐈 𝐓𝐄𝐂𝐇 ™");
-  assert.equal(config.channel.jid, "120363430518511561@newsletter");
-  assert.equal(config.imageUrl, "https://res.cloudinary.com/dqqyvozdw/image/upload/v1792848652/arbeimjfqkkfpn9zvfhf.png");
-  assert.equal(config.botUrl, "https://fei-xmd.benfeilab.com");
+  assert.equal(config.channel.name, "Hems Digital");
+  assert.equal(config.botUrl, "https://hemsdigital.com.ng");
+  assert.equal(theme.botTitle.includes("💙"), true);
 });
 
-test("the menu sends official artwork and still includes the complete text menu", async () => {
+test("the menu sends artwork when an image URL is configured and always includes the text menu", async () => {
   const { commands } = await loadCommands(path.resolve("commands"));
   const menuCommand = commands.find(command => command.name === "menu");
   const sent = [];
+  const imageUrl = "https://example.com/hems-bot-menu.png";
   const ctx = {
-    config,
+    config: { ...config, imageUrl },
     theme,
     commands,
     send: async payload => sent.push({ type: "media", payload }),
@@ -128,10 +128,28 @@ test("the menu sends official artwork and still includes the complete text menu"
 
   await menuCommand.run(ctx);
   assert.equal(sent[0].type, "media");
-  assert.equal(sent[0].payload.image.url, config.imageUrl);
+  assert.equal(sent[0].payload.image.url, imageUrl);
   assert.ok(sent[0].payload.caption.includes(config.botUrl));
   assert.equal(sent[1].type, "text");
   assert.ok(sent[1].payload.includes("🏠 ɢᴇɴᴇʀᴀʟ"));
   assert.ok(sent[1].payload.includes("👑 ᴏᴡɴᴇʀ ᴛᴏᴏʟs"));
   assert.equal(sent[1].payload.includes("📢 ᴄʜᴀɴɴᴇʟ"), false);
+});
+
+test("the menu falls back to text only when no image URL is configured", async () => {
+  const { commands } = await loadCommands(path.resolve("commands"));
+  const menuCommand = commands.find(command => command.name === "menu");
+  const sent = [];
+  const ctx = {
+    config: { ...config, imageUrl: "" },
+    theme,
+    commands,
+    send: async payload => sent.push({ type: "media", payload }),
+    reply: async payload => sent.push({ type: "text", payload })
+  };
+
+  await menuCommand.run(ctx);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].type, "text");
+  assert.ok(sent[0].payload.includes("ʜᴇᴍs ᴅɪɢɪᴛᴀʟ"));
 });
